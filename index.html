@@ -1,46 +1,233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Valentine Letter</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maika OS — Happy Anniversary Keanu & Maika</title>
+  <meta name="description" content="A special anniversary desktop experience for Keanu & Maika" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=1.0.1" />
+</head>
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Document</title>
-  </head>
-  <body>
-    <!-- Envelope Screen -->
-    <div id="envelope-container">
-      <img src="envelope.png" alt="Envelope" id="envelope" />
-      <p>♡ Letter for You ♡</p>
-    </div>
-
-    <!-- Letter Screen -->
-    <div id="letter-container">
-      <div class="letter-window">
-        <h1 id="letter-title">Will you be my Valentine?</h1>
-
-        <img src="cat_heart.gif" class="cat" id="letter-cat" />
-
-        <div class="buttons" id="letter-buttons">
-          <img src="yes.png" class="btn yes-btn" alt="Yes" />
-
-          <div class="no-wrapper">
-            <img src="no.png" class="btn no-btn" alt="No" />
-          </div>
-        </div>
-
-        <p id="final-text" class="final-text" style="display: none">
-          <strong>Valentine Date:</strong> Meow Restaurant at 7pm. Dress fancy!
-        </p>
+  <!-- ===== BOOT SCREEN ===== -->
+  <div id="boot-screen">
+    <div class="boot-content">
+      <div class="boot-heart">♥</div>
+      <h1 class="boot-title">MAIKA OS</h1>
+      <p class="boot-subtitle">Loading your memories...</p>
+      <div class="boot-bar">
+        <div class="boot-bar-fill" id="boot-bar-fill"></div>
       </div>
     </div>
-    <script src="script.js"></script>
-  </body>
+  </div>
+
+  <!-- ===== DESKTOP ===== -->
+  <div id="desktop" style="display:none;">
+
+    <!-- Ambient particles container -->
+    <div id="particles"></div>
+
+    <!-- Easter egg heart -->
+    <div id="easter-heart" title="♥">♥</div>
+
+    <!-- ===== TUTORIAL MODAL ===== -->
+    <div id="tutorial-modal" class="modal-overlay">
+      <div class="tutorial-box">
+        <div class="window-titlebar">
+          <div class="window-title-left">
+            <span class="window-icon">✨</span>
+            <span class="window-title-text">Welcome Guide</span>
+          </div>
+        </div>
+        <div class="tutorial-body">
+          <h2>Welcome to MAIKA OS! 🌸</h2>
+          <p class="tutorial-intro">A custom anniversary workspace created just for you. Here's how to play:</p>
+          <ul class="tutorial-steps">
+            <li><span class="step-icon">1.</span> <span><strong>Click</strong> the desktop icons on the left to launch applications.</span></li>
+            <li><span class="step-icon">2.</span> <span>Apps unlock sequentially. Complete the <strong>Letter</strong> first to unlock <strong>Mail</strong>!</span></li>
+            <li><span class="step-icon">3.</span> <span>Click the speaker icon in the bottom-right taskbar to toggle the music.</span></li>
+            <li><span class="step-icon">4.</span> <span>Drag windows around by their title bars, just like a real computer.</span></li>
+          </ul>
+          <button id="tutorial-start-btn" class="action-btn">Let's Start! ♡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-app="letter" tabindex="0">
+        <div class="icon-image">📩</div>
+        <span class="icon-label">Letter</span>
+      </div>
+      <div class="desktop-icon locked" data-app="mail" tabindex="0">
+        <div class="icon-image">💌</div>
+        <span class="icon-label">Mail</span>
+        <div class="lock-badge">🔒</div>
+      </div>
+      <div class="desktop-icon locked" data-app="memory" tabindex="0">
+        <div class="icon-image">🖼️</div>
+        <span class="icon-label">Memory</span>
+        <div class="lock-badge">🔒</div>
+      </div>
+    </div>
+
+    <!-- ===== APP WINDOWS ===== -->
+
+    <!-- Window: Letter -->
+    <div class="app-window hidden" id="window-letter" data-app="letter">
+      <div class="window-titlebar" data-app="letter">
+        <div class="window-title-left">
+          <span class="window-icon">📩</span>
+          <span class="window-title-text">Letter</span>
+        </div>
+        <div class="window-controls">
+          <button class="win-ctrl-btn minimize-btn" data-app="letter" aria-label="Minimize">─</button>
+          <button class="win-ctrl-btn close-btn" data-app="letter" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="letter-paper" id="letter-paper">
+          <div id="letter-text" class="letter-text"></div>
+          <span id="typewriter-cursor" class="typewriter-cursor">|</span>
+        </div>
+        <button id="letter-continue-btn" class="action-btn hidden">Continue ♡</button>
+      </div>
+    </div>
+
+    <!-- Window: Mail -->
+    <div class="app-window hidden" id="window-mail" data-app="mail">
+      <div class="window-titlebar" data-app="mail">
+        <div class="window-title-left">
+          <span class="window-icon">💌</span>
+          <span class="window-title-text">Mail</span>
+        </div>
+        <div class="window-controls">
+          <button class="win-ctrl-btn minimize-btn" data-app="mail" aria-label="Minimize">─</button>
+          <button class="win-ctrl-btn close-btn" data-app="mail" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="window-body mail-body">
+        <!-- Phase 1: Envelope -->
+        <div id="mail-phase-envelope" class="mail-phase">
+          <img src="envelope.png" alt="Envelope" class="mail-envelope-img" id="mail-envelope-img" />
+          <p class="mail-hint">Click to open ♡</p>
+        </div>
+        <!-- Phase 2: Question -->
+        <div id="mail-phase-question" class="mail-phase hidden">
+          <h2 class="mail-title">Happy Anniversary Keanu & Maika!</h2>
+          <p class="mail-subtitle">Will you go on a date with me?</p>
+          <img src="cat_heart.gif" class="mail-cat" id="mail-cat" />
+          <div class="mail-buttons" id="mail-buttons">
+            <img src="yes.png" class="mail-btn mail-yes-btn" alt="Yes" id="mail-yes" />
+            <div class="mail-no-wrapper">
+              <img src="no.png" class="mail-btn mail-no-btn" alt="No" id="mail-no" />
+            </div>
+          </div>
+        </div>
+        <!-- Phase 3: Accepted -->
+        <div id="mail-phase-accepted" class="mail-phase hidden">
+          <h2 class="mail-yippee">Yippeeee! 🎉</h2>
+          <img src="cat_dance.gif" class="mail-cat-small" />
+          <div class="date-card">
+            <div class="date-card-header">
+              <span class="date-card-title">✨ RSVP CONFIRMED ✨</span>
+            </div>
+            <div class="date-card-body">
+              <div class="date-row">
+                <span class="date-label"> Place</span>
+                <span class="date-val">The Neighborhood Jakarta</span>
+              </div>
+              <div class="date-row">
+                <span class="date-label"> Time</span>
+                <span class="date-val">17.15 WIB</span>
+              </div>
+              <div class="date-row">
+                <span class="date-label"> Outfit</span>
+                <span class="date-val">Jangan lupa dresswell!</span>
+              </div>
+            </div>
+            <div class="date-card-footer">
+              <p>See you soon, my olobe! ♡</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window: Memory -->
+    <div class="app-window hidden" id="window-memory" data-app="memory">
+      <div class="window-titlebar" data-app="memory">
+        <div class="window-title-left">
+          <span class="window-icon">🖼️</span>
+          <span class="window-title-text">Memory</span>
+        </div>
+        <div class="window-controls">
+          <button class="win-ctrl-btn minimize-btn" data-app="memory" aria-label="Minimize">─</button>
+          <button class="win-ctrl-btn close-btn" data-app="memory" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="window-body memory-body">
+        <div class="slideshow" id="slideshow">
+          <!-- Slides populated by JS -->
+        </div>
+        <div class="slide-nav">
+          <button class="slide-btn" id="slide-prev" disabled>◀</button>
+          <span class="slide-counter" id="slide-counter">1 / 5</span>
+          <button class="slide-btn" id="slide-next">▶</button>
+        </div>
+        <button id="memory-finish-btn" class="action-btn hidden">View Final Message ♡</button>
+      </div>
+    </div>
+
+    <!-- ===== TASKBAR ===== -->
+    <div id="taskbar">
+      <div class="taskbar-section taskbar-left">
+        <div class="taskbar-logo">
+          <span class="logo-heart">♥</span>
+          <span class="logo-text">MAIKA OS</span>
+        </div>
+      </div>
+      <div class="taskbar-section taskbar-center" id="taskbar-tabs"></div>
+      <div class="taskbar-section taskbar-right">
+        <button id="sound-btn" class="taskbar-btn" aria-label="Toggle Sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <line class="sound-mute" x1="23" y1="1" x2="1" y2="23"></line>
+          </svg>
+        </button>
+        <div class="taskbar-clock" id="taskbar-clock">00:00</div>
+      </div>
+    </div>
+
+  </div><!-- /desktop -->
+
+  <!-- ===== FINAL CELEBRATION SCREEN ===== -->
+  <div id="final-screen" class="hidden">
+    <div id="final-particles"></div>
+    <div class="final-content">
+      <h1 class="final-title">Happy Anniversary</h1>
+      <div class="final-heart-divider">♥ ♥ ♥</div>
+      <h2 class="final-names">Keanu & Maika</h2>
+      <p class="final-message">Every day with you is a gift I never want to stop unwrapping.</p>
+      <p class="final-message">Thank you for being my everything.</p>
+      <p class="final-signature">— Forever yours ♡</p>
+    </div>
+  </div>
+
+  <!-- ===== EASTER EGG POPUP ===== -->
+  <div id="easter-popup" class="hidden">
+    <div class="easter-popup-box">
+      <p class="easter-text">"I still choose you."</p>
+      <button class="easter-close" id="easter-close">♡</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=1.0.1"></script>
+</body>
 </html>
